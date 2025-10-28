@@ -1,7 +1,7 @@
 def rows(letter):
     alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
     if letter.upper() in alphabet:
-        number= alphabet.index(letter.upper())
+        number= ord(letter.upper()) - 65
         rownumber=(number+1)*2-1
         result=[] 
         for i in range(rownumber):
