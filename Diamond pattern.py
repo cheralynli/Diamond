@@ -1,26 +1,24 @@
 def rows(letter):
     alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
     if letter.upper() in alphabet:
-        number= ord(letter.upper()) - 65
-        rownumber=(number+1)*2-1
+        n = ord(letter.upper()) - 65
         result=[] 
-        for i in range(rownumber):
-            if i<=number:
-                current_char=alphabet[i]
-                for j in range(rownumber):
-                    if j==number+i or j==number-i:
-                        result.append(current_char)
-                    else:
-                        result.append(".")
-            else:
-                current_char=alphabet[rownumber-i-1]
-                for j in range(rownumber):
-                    if j==number+(rownumber-i-1) or j==number-(rownumber-i-1):
-                        result.append(current_char)
-                    else:
-                        result.append(".")
-            result.append("\n")
-        return "".join(result)
+        
+        # Build complete top half
+        for i in range(n + 1):
+            row_chars = []
+            for j in range(2 * n + 1):  # Correct width
+                left_pos = n - i
+                right_pos = n + i
+                if j == left_pos or j == right_pos:
+                    row_chars.append(chr(65 + i))
+                else:
+                    row_chars.append(".")
+            result.append("".join(row_chars))
+        
+        # Create bottom half and combine
+        bottom_half = result[-2::-1]
+        return "\n".join(result + bottom_half)
     else:
         return "Invalid input"
 
